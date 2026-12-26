@@ -6,9 +6,9 @@ import {sample} from './sample.js';
 const colors=['#7155ec','#339de8','#22b59b','#f3a441','#e6649f','#747f93','#b6762e','#9463c1'];
 const label=i=>'Participant '+String(i+1).padStart(2,'0');
 
-export async function report(id,signal) {
+export async function report(id,signal,{hosted=false}={}) {
   const demo=id==='demo';
-  const owner=library().find(s=>s.id===id)?.owner;
+  const owner=demo?null:library().find(s=>s.id===id)?.owner;
   const study=demo?await sample():await api('/'+id+'/report',{owner,signal});
   const img=new Image();
   img.src=study.image;
@@ -215,7 +215,7 @@ export async function report(id,signal) {
     $('#save-image').onclick=()=>{canvas.toBlob(blob=>download('opengaze-view.png',blob));dialog.close();};
     $('#save-data').onclick=()=>{download('opengaze-sessions.csv',new Blob([sessionCSV(sessions,duration)],{type:'text/csv'}));dialog.close();};
   };
-  $('#share').onclick=()=>share(study);
+  $('#share').onclick=()=>share(study,{hosted});
   if(!demo) {
     $('#refresh').onclick=()=>location.reload();
     window.addEventListener('storage',event=>{

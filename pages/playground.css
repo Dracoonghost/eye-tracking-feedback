@@ -1,7 +1,11 @@
 /* The hosted page uses the same full-screen camera and calibration UI as the local app. */
 body{min-height:100svh;display:flex;flex-direction:column}
 header{margin-bottom:24px}
-header .shell{max-width:1140px}
+body[data-page="report"] header{margin-bottom:0}
+body[data-page="report"] .tools>a:first-child{display:none}
+nav{margin-right:auto}
+nav [aria-current]{color:var(--primary);box-shadow:inset 0 -3px currentColor}
+#content:not(.landing){flex:1}
 .tools{color:#505269;font-weight:550}
 .landing{
   width:min(92%,1024px);margin:auto;display:grid;grid-template-columns:1.08fr 1fr;
@@ -32,17 +36,18 @@ figure{
   background:#7856ff12;box-shadow:0 0 0 8px #674bff16;transform:translate(4%,-4%);
 }
 figcaption{font-size:13px;color:#565184}
-footer{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:0;padding:18px}
+.legal{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:0;padding:18px}
 body.no-scroll header,body.no-scroll footer,body.no-scroll figure{display:none}
 body.no-scroll .landing{display:block;border:0;margin:0}
 @media(max-width:860px){
   .landing{display:block;max-width:530px}
   figure{display:none}
-  header .shell{height:66px;padding:0}
+  header .shell{min-height:66px}
+  .tools>a:first-child{display:none}
   .landing .welcome{padding:clamp(20px,5vw,36px)}
   .instructions p{font-size:13px}
-  footer{gap:5px 16px}
+  .legal{gap:5px 16px}
 }
-@media(max-width:440px){
-  .tools>a:first-child{display:none}
+@media(max-width:610px){
+  nav{justify-content:space-between;gap:8px;font-size:13px}
 }

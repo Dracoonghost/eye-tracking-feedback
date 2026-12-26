@@ -9,13 +9,14 @@ async function render() {
   const {signal}=page;
   if(dialog.open) dialog.close();
   const [route,id]=location.hash.slice(1).split('/');
-  const taking=route==='take', play=route==='playground';
+  const taking=route==='take', play=route==='playground', playing=route==='game';
   const header=$('#header');
   document.title='OpenGaze · Attention studies';
   header.hidden=taking;
   header.innerHTML=taking?'':`<div class="shell row">
     <a class="brand" href="#report/demo" aria-label="OpenGaze sample report">${logo}</a>
-    <nav><a href="#studies" class="${!play?'active':''}">${icon('studies',17)}Studies</a>
+    <nav><a href="#studies" class="${!play&&!playing?'active':''}">${icon('studies',17)}Studies</a>
+      <a href="#game" class="${playing?'active':''}">Midnight Detour</a>
       <a href="#playground" class="${play?'active':''}">${icon('target')}Playground</a>
     </nav>
     <div class="row tools">
@@ -28,6 +29,11 @@ async function render() {
   window.scrollTo(0,0);
   try {
     if(route==='studies') return studies();
+    if(playing) {
+      const {game}=await import('./game.js');
+      if(!signal.aborted)game(signal);
+      return;
+    }
     if(taking || play) {
       if(taking && !/^[a-zA-Z0-9_-]{32}$/.test(id)) throw new Error('Invalid study link.');
       const {session}=await import('./session.js');

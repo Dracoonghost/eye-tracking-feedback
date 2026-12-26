@@ -2,7 +2,13 @@
 
 <p align="center">
   <strong><a href="https://dracoonghost.github.io/eye-tracking-feedback/">Try the live Playground ↗</a></strong> ·
+  <strong><a href="https://dracoonghost.github.io/eye-tracking-feedback/#report/demo">Explore the sample study ↗</a></strong> ·
+  <strong><a href="https://dracoonghost.github.io/eye-tracking-feedback/#game">Play Midnight Detour ↗</a></strong>
+</p>
+
+<p align="center">
   <a href="#quick-start">Quick start</a> ·
+  <a href="#midnight-detour">Solo game</a> ·
   <a href="#run-a-study">Run a study</a> ·
   <a href="#calibration">Calibration</a> ·
   <a href="#read-the-report">Read the report</a> ·
@@ -16,15 +22,17 @@ OpenGaze is a browser-based tool for testing screenshots, ads, packaging, and ph
 
 The camera runs locally. Participants can also take a study without a camera. Use the estimates to compare **large regions** such as a headline, a product photo, and a call to action. Individual buttons and small text can be hard to distinguish.
 
-![The sample Roam report shows a heatmap over a travel page, viewing time by area, and written recall responses.](docs/images/report.png)
+[![Open the interactive Roam report with a heatmap over a travel page, viewing time by area, and written recall responses.](docs/images/report.png)](https://dracoonghost.github.io/eye-tracking-feedback/#report/demo)
 
 *The fictional Roam study uses 24 simulated responses. The headline received 35% of tracked time, yet the first response mentions the hiker and the mountains. The two measures answer different questions.*
 
 ## Quick start
 
+**[Explore the sample study](https://dracoonghost.github.io/eye-tracking-feedback/#report/demo)** without a camera or installation. Switch on **Show areas**, compare participants, then choose **Gaze replay** and scrub through five seconds. Draw your own areas, read the responses, or export the current view as a PNG and the sample data as a CSV. Edits reset when you reload or leave the report. **Share** links to the original fictional study.
+
 **[Open the Playground in your browser](https://dracoonghost.github.io/eye-tracking-feedback/)** to try eye tracking without cloning or installing anything. Use a laptop or desktop with a webcam in Chrome. Choose **Enable camera**, allow access, and follow the [calibration dots](#calibration). Look around the nine numbered cards to see the gaze ring. Choose **Stop camera** or press <kbd>Esc</kbd> to finish.
 
-The hosted Playground loads the tracking model from the same GitHub Pages site after you allow camera access. Camera frames and gaze estimates stay in your tab. To create studies, collect responses, or see the sample report, run the full app locally with **Node.js 22.13 or newer** and built-in SQLite support.
+The Playground and game load the tracking model from the same GitHub Pages site after you allow camera access. Camera frames and gaze estimates stay in your tab. To create studies or collect responses, run the full app locally with **Node.js 22.13 or newer** and built-in SQLite support.
 
 ### Explore the demo without a camera
 
@@ -49,6 +57,17 @@ npm start
 The first command installs [Google MediaPipe Tasks Vision](https://www.npmjs.com/package/@mediapipe/tasks-vision) from npm. The second downloads the [Face Landmarker model](https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task) from Google Storage and [checks its SHA-256 digest](scripts/setup-model.js). Both stay outside Git. After setup, just run `npm start`. Tracking works offline.
 
 Open the [local Playground](http://127.0.0.1:4173/#playground) to try the same calibration and gaze ring.
+
+## Midnight Detour
+
+[![Choose between boarding a mystery ferry and staying for coffee in Midnight Detour.](docs/images/midnight-detour.jpg)](https://dracoonghost.github.io/eye-tracking-feedback/#game)
+
+**[Play Midnight Detour](https://dracoonghost.github.io/eye-tracking-feedback/#game)**. Your train leaves at dawn. You have one night in a seaside town and six pairs of pictures to choose from. Will you follow the music into a crowd or listen from a rooftop with a cat?
+
+- **Play now** to choose by click, tap, or the left and right arrow keys. No camera needed.
+- **Play with eyes** to calibrate, look at a picture until it glows, then blink once to choose it. You can look back and forth first. **Stop camera** lets you finish by hand.
+
+At sunrise, save an illustrated postcard and try a tiny quest for tomorrow. Your six picks decide which of four characters you meet. The game shows which choices leaned toward adventure or comfort, company or solitude. In camera mode, a separate tally shows how often your first steady look matched your final pick. The story is just for fun and makes no psychological assessment. Choices stay in your tab.
 
 ## Run a study
 
@@ -125,9 +144,9 @@ OpenGaze is designed for local, supervised testing. It has no account recovery o
 The local app needs no build step. Use `npm run dev` to restart the server on changes and `npm test` to run the Node tests. The optional `python3 test/browser.py` smoke test requires Python Playwright, Google Chrome, and the webcam setup above. It uses fake video, simulated landmarks, and an in-memory database.
 
 <details>
-<summary><strong>Build the standalone Playground for GitHub Pages</strong></summary>
+<summary><strong>Build the browser demos for GitHub Pages</strong></summary>
 
-After the [local webcam setup](#enable-webcam-tracking-locally), run `npm run build:pages`. The [build script](scripts/build-pages.js) copies the Playground entry point, shared browser modules, model, WebAssembly runtime, and licenses into `dist/`. The study server and private database stay out of the build. Run `python3 test/pages.py` to check the static site under a project subpath using Chrome and a fake camera.
+After the [local webcam setup](#enable-webcam-tracking-locally), run `npm run build:pages`. The [build script](scripts/build-pages.js) copies the browser demos, fictional report, shared modules, model, WebAssembly runtime, and licenses into `dist/`. The study server and private database stay out of the build. Run `python3 test/pages.py` to check the static site under a project subpath using Chrome and a fake camera.
 
 The [Publish Playground workflow](.github/workflows/playground.yml) runs manually from `main`. It tests the code, verifies the model checksum, and publishes only `dist/` to GitHub Pages. Ordinary pushes leave the live site unchanged.
 
@@ -139,6 +158,7 @@ The [Publish Playground workflow](.github/workflows/playground.yml) runs manuall
 | [Participant session](public/session.js) | Camera lifecycle, Playground, timed viewing, and recall |
 | [Study editor](public/studies.js) and [local server](server.js) | Uploads, areas, invitations, access keys, and SQLite storage |
 | [Report](public/report.js), [analysis](public/analysis.js), and [sample](public/sample.js) | Heatmaps, replay, exported data, and the fictional Roam study |
+| [Midnight Detour](public/game.js), [choices](public/night.js), and [artwork](public/night-art.js) | Solo game, blink controls, four endings, and illustrated postcards |
 
 Found a tracking issue? [Open an issue](https://github.com/Dracoonghost/eye-tracking-feedback/issues) with your browser version, camera type, the calibration step, and what you expected. Leave out face images, participant links, and study data.
 

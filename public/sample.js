@@ -1,7 +1,7 @@
 // The demo is deterministic. Every visualization and export uses these same fictional sessions.
 export async function sampleImage() {
   const photo=new Image();
-  photo.src='/alpine.jpg';
+  photo.src=new URL('./alpine.jpg',import.meta.url).href;
   await photo.decode();
   const canvas=document.createElement('canvas');
   canvas.width=1680; canvas.height=945;

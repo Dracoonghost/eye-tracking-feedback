@@ -3,7 +3,7 @@ import {clamp,maxError,usable} from './analysis.js';
 import {detector,eyeFrame,references,calibration,checks,fitLinear,fit,correctLocally,validationError,smooth,imagePoint} from './tracker.js';
 import {eyesOpen,blinkProfile,blinkConfirmation,fixation,assistedFixation} from './calibration.js';
 
-export async function session(id,signal) {
+export async function session(id,signal,game=null) {
   const study=id?await api('/'+id,{signal}):null;
   const stimulus=new Image();
   if(study) {
@@ -48,6 +48,7 @@ export async function session(id,signal) {
   }
   function intro(message='') {
     leave(); phase='intro';points=[];error=null;
+    if(game)return game.exit(message);
     main.innerHTML=`
     ${study?`<div class="brand participant-brand">${logo}</div>`:''}
     <section class="panel center welcome">
@@ -227,7 +228,7 @@ export async function session(id,signal) {
         const bottom=test.filter(r=>r.target[1]>.7);
         bottomError=validationError(bottom,predict,width,height);
         estimate=smooth(predict);
-        accuracy();return;
+        accuracy(predict);return;
       }
 
       const reference=!tuning && records.length<references.length;
@@ -297,30 +298,32 @@ export async function session(id,signal) {
     next();
   }
 
-  function accuracy() {
+  function accuracy(predict) {
     phase='result';
     const ok=error<=maxError;
     const autoPlay=ok && !study;
-    const proceed=study?countdown:playground;
+    const proceed=study?countdown:game?()=>startGame(predict):playground;
     overlay(`<section class="panel center">
       <span class="emblem">${icon(ok?'check':'target',28)}</span>
       <h1>${ok?'Calibration complete':'Let’s recalibrate'}</h1>
-      <p>Average error on six new targets was <b>${(error*100).toFixed(1)}%</b> of the screen diagonal. The bottom row averaged <b>${(bottomError*100).toFixed(1)}%</b>. ${ok?'Use the estimate for broad regions.':'The study limit is 16%. Keep your head still and follow each dot with your eyes.'}</p>
-      <p class="note">${autoPlay?'The ring will appear in four seconds.':ok?'Blink slowly to start the image countdown.':'Blink slowly to calibrate again.'}</p>
+      <p>Average error on six new targets was <b>${(error*100).toFixed(1)}%</b> of the screen diagonal. The bottom row averaged <b>${(bottomError*100).toFixed(1)}%</b>. ${ok?'Use the estimate for broad regions.':'Aim for 16% or less. Keep your head still and follow each dot with your eyes.'}</p>
+      <p class="note">${autoPlay?(game?'Your night starts in four seconds.':'The ring will appear in four seconds.'):ok?'Blink slowly to start the image countdown.':'Blink slowly to calibrate again.'}</p>
       <div class="stack">
-        ${ok||!study?`<button id="continue" class="primary">${study?'View image':ok?'Try the ring':'Preview low-accuracy ring'} ${icon('arrow')}</button>`:''}
+        ${ok||(!study&&!game)?`<button id="continue" class="primary">${study?'View image':game?'Start the game':ok?'Try the ring':'Preview low-accuracy ring'} ${icon('arrow')}</button>`:''}
+        ${game&&!ok?'<button id="manual" class="primary">Play without camera</button>':''}
         <button id="retry">Calibrate again</button>
         ${!ok&&study?'<button class="text" id="skip">Continue with recall only</button>':''}
       </div>
     </section>`);
     $('#retry').onclick=calibrate;
+    if($('#manual'))$('#manual').onclick=()=>{leave();game.manual();};
     if($('#continue'))$('#continue').onclick=()=>{
       clearTimeout(timeout);
       cancelAnimationFrame(frame);
       proceed();
     };
     if($('#skip'))$('#skip').onclick=()=>{release();error=null;countdown();};
-    if(autoPlay)return later(playground,4000);
+    if(autoPlay)return later(proceed,4000);
     // A spontaneous blink while reading results shouldn't start a study or retry.
     const blink=blinkConfirmation([],{deliberate:true});
     function listen() {
@@ -332,6 +335,23 @@ export async function session(id,signal) {
       frame=requestAnimationFrame(listen);
     }
     frame=requestAnimationFrame(listen);
+  }
+
+  function startGame(predict) {
+    phase='game';
+    document.body.classList.remove('no-scroll');
+    const observe=game.start({predict,profile,neutral});
+    let last=performance.now();
+    function tick(now) {
+      const eyes=readEyes(now);
+      if(phase!=='game' || signal.aborted)return;
+      if(eyes!==undefined || now-last>190) {
+        last=now;
+        observe(eyes??null,now);
+      }
+      if(!signal.aborted)frame=requestAnimationFrame(tick);
+    }
+    frame=requestAnimationFrame(tick);
   }
 
   function playground() {
@@ -441,5 +461,6 @@ export async function session(id,signal) {
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden && running())intro('Session stopped when the tab was hidden. No response was saved.');
   },{signal});
-  intro();
+  if(game)await begin();
+  else intro();
 }

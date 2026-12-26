@@ -63,19 +63,20 @@ export function createStudy() {
   };
 }
 
-export function share(study) {
+export function share(study,{hosted=false}={}) {
   const demo=study.id==='demo';
-  const url=location.origin+'/#'+(demo?'report/demo':'take/'+study.id);
+  const url=location.origin+location.pathname+'#'+(demo?'report/demo':'take/'+study.id);
   modal(demo?'Share sample report':'Invite participants',`
-    <p>${demo?'This read-only demo uses simulated gaze and recall data.':'Anyone with this link can view the study image and submit a response. Only this browser has the results key.'}</p>
+    <p>${demo?'This link opens the original sample with simulated gaze and recall data. Your area edits stay in this tab.':'Anyone with this link can view the study image and submit a response. Only this browser has the results key.'}</p>
     <div class="row copy"><input id="url" type="text" readonly aria-label="Link" value="${esc(url)}"><button class="primary" id="copy">${icon('copy')} Copy</button></div>
-    <p class="note">This server is running locally. The link works only on this computer while the server is running.</p>
-    ${demo?'<button class="stretch" id="create-own">Create your own study</button>':`<a class="button stretch" href="${esc(url)}" target="_blank" rel="noopener">Open participant view ${icon('out')}</a>`}`);
+    ${hosted?'':'<p class="note">This server is running locally. The link works only on this computer while the server is running.</p>'}
+    ${hosted?'<a class="button stretch" href="https://github.com/Dracoonghost/eye-tracking-feedback#quick-start">Set up your own study locally</a>':
+      demo?'<button class="stretch" id="create-own">Create your own study</button>':`<a class="button stretch" href="${esc(url)}" target="_blank" rel="noopener">Open participant view ${icon('out')}</a>`}`);
   $('#copy').onclick=async()=>{
     try{await navigator.clipboard.writeText(url);$('#copy').innerHTML=icon('check')+' Copied';}
     catch{ $('#url').select(); }
   };
-  if (demo) $('#create-own').onclick=()=>{dialog.close();createStudy();};
+  if (demo && !hosted) $('#create-own').onclick=()=>{dialog.close();createStudy();};
 }
 
 export function studies() {

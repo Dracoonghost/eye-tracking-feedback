@@ -21,12 +21,13 @@ FAKE_MODEL = """
 export async function detector() {
   return {close(){},detectForVideo(){
     const dot=document.querySelector('#dot');
+    const card=document.querySelectorAll('.night-choice')[document.body.dataset.focus]?.getBoundingClientRect();
     const away=document.body.dataset.lookAway;
     const closed=document.body.dataset.blink;
     const drift=Number(document.body.dataset.drift || 0);
     const scale=Number(document.body.dataset.scale || 1);
-    const x=away ? .5 : dot ? parseFloat(dot.style.left)/100+drift:.2;
-    const y=away ? .5 : dot ? parseFloat(dot.style.top)/100:.18;
+    const x=away ? .5 : dot ? parseFloat(dot.style.left)/100+drift : card ? (card.left+card.width/2)/innerWidth : .2;
+    const y=away ? .5 : dot ? parseFloat(dot.style.top)/100 : card ? (card.top+card.height/2)/innerHeight : .18;
     const a=Array.from({length:478},()=>({x:.5,y:.5}));
     for (const [cx,l,r,i,t,b] of [[.4,33,133,468,159,145],[.6,362,263,473,386,374]]) {
       a[l]={x:cx-.045,y:.4}; a[r]={x:cx+.045,y:.4};
@@ -109,8 +110,8 @@ def blink(visitor, duration_ms=120, kind="yes"):
     visitor.evaluate("delete document.body.dataset.blink")
 
 
-def calibrate(visitor, study=False):
-    visitor.click("#start-camera")
+def calibrate(visitor, study=False, start="#start-camera"):
+    visitor.click(start)
     # These shallow closures would be missed by the default detector.
     for index in range(2 if study else 3):
         visitor.wait_for_selector("#blink-practice.ready")

@@ -114,7 +114,7 @@ export function blinkConfirmation(records=[],{
         if(moved || issue(after))return reset('Return to the dot and try again');
         const sample={ratios,duration:reopenedAt-closedAt};
         reset();
-        return practice ? {input:before,sample} : {input:before};
+        return practice ? {input:before,sample} : {input:before,after};
       }
     }
 
@@ -130,7 +130,7 @@ export function blinkConfirmation(records=[],{
     // immediately lower the threshold for the rest of that same blink.
     const baseline=anchor ? lids.map((gap,i)=>.8*anchor.lids[i]+.2*gap) : lids;
     anchor={input:stable.input,lids:baseline};
-    return {ready:true,armed:true,reason:deliberate?'Blink slowly':'Blink once'};
+    return {ready:true,armed:true,focus:anchor.input,reason:deliberate?'Blink slowly':'Blink once'};
   };
 }
 
