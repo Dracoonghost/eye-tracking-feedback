@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="288" viewBox="0 0 1280 288" role="img" aria-labelledby="title desc">
+  <title id="title">OpenGaze</title>
+  <desc id="desc">Webcam eye tracking for visual studies. A line connects gaze samples across an eye with a heatmap at its center.</desc>
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".2">
+      <stop stop-color="#111125"/><stop offset=".56" stop-color="#19173c"/><stop offset="1" stop-color="#21174e"/>
+    </linearGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#714bff" stop-opacity=".7"/><stop offset="1" stop-color="#6242eb" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lid" x2="1" y2=".12">
+      <stop stop-color="#927bff"/><stop offset=".46" stop-color="#d5cfff"/><stop offset="1" stop-color="#7775ff"/>
+    </linearGradient>
+    <radialGradient id="heat" cx=".55" cy=".43" r=".59">
+      <stop stop-color="#ff474a"/><stop offset=".18" stop-color="#ff713f"/><stop offset=".34" stop-color="#ffc64e"/>
+      <stop offset=".51" stop-color="#4ff2b4"/><stop offset=".67" stop-color="#11c1fa"/>
+      <stop offset=".85" stop-color="#5755fa"/><stop offset="1" stop-color="#4029b4"/>
+    </radialGradient>
+    <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="13" cy="13" r="1.05" fill="#cccaff" opacity=".22"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1280" height="288" rx="24"/></clipPath>
+    <path id="eye" d="M-197 0 Q0-186 197 0 Q0 186-197 0Z"/>
+    <g id="sample">
+      <circle r="15" fill="#aa9bff" opacity=".16"/><circle r="7.5" fill="#7662f9" stroke="#f9faff" stroke-width="2.5"/>
+    </g>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="288" fill="url(#sky)"/>
+    <ellipse cx="978" cy="152" rx="420" ry="295" fill="url(#aura)"/>
+    <rect x="624" width="656" height="288" fill="url(#grid)"/>
+    <g transform="translate(980 144)" fill="none">
+      <g stroke="url(#lid)" stroke-width="1.1">
+        <use href="#eye" transform="scale(1.62)" opacity=".08"/>
+        <use href="#eye" transform="scale(1.49)" opacity=".12"/>
+        <use href="#eye" transform="scale(1.37)" opacity=".17"/>
+        <use href="#eye" transform="scale(1.26)" opacity=".22"/>
+        <use href="#eye" transform="scale(1.16)" opacity=".29"/>
+        <use href="#eye" transform="scale(1.075)" opacity=".41"/>
+        <use href="#eye" fill="#18143e" stroke-width="3.5"/>
+      </g>
+      <circle r="90" stroke="#ab9dfa" stroke-width="1" opacity=".42"/>
+      <circle r="83" stroke="#cabfff" stroke-dasharray="1 6.24" stroke-width="6" opacity=".7"/>
+      <circle r="75" fill="url(#heat)"/>
+    </g>
+    <path d="M624 296 736 191 812 65 987 133 1140 224 1288 83" fill="none" stroke="white" stroke-opacity=".7" stroke-width="2" stroke-linejoin="round"/>
+    <use href="#sample" x="736" y="191"/><use href="#sample" x="812" y="65"/><use href="#sample" x="1140" y="224"/>
+    <circle cx="987" cy="133" r="20" fill="none" stroke="white" stroke-width="2.4"/>
+    <circle cx="987" cy="133" r="5" fill="white"/>
+    <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+      <text x="65" y="149" font-size="100" font-weight="700" letter-spacing="-5" fill="#ffffff">Open<tspan fill="#b5a4ff">Gaze</tspan></text>
+      <text x="70" y="209" font-size="31" letter-spacing="-.65" fill="#deddf5">Webcam eye tracking for visual studies</text>
+    </g>
+  </g>
+</svg>

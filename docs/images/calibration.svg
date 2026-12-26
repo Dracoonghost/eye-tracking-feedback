@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="308" viewBox="0 0 1280 308" role="img" aria-labelledby="title desc">
+  <title id="title">Hands-free calibration</title>
+  <desc id="desc">Blink practice, five reference points in a cross, nine automatic holds and six unseen checks. Three checks are in the bottom row. Dots appear one at a time.</desc>
+  <defs>
+    <g id="screen">
+      <rect x="-132" y="-80" width="264" height="160" rx="12" fill="white" stroke="#dad9ed" stroke-width="2"/>
+    </g>
+    <path id="arrow" d="M-10 0H10 M2 -8L10 0 2 8" stroke="#8884ab" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <circle id="point" r="6.7" fill="#765dee"/>
+    <g id="dot">
+      <circle r="16" fill="#fff" stroke="#694ced" stroke-width="4"/><circle r="5" fill="#694ced"/>
+    </g>
+  </defs>
+  <rect width="1280" height="308" fill="#f6f6fd" rx="20"/>
+  <g transform="translate(0 112)">
+    <use href="#arrow" x="330"/><use href="#arrow" x="640"/><use href="#arrow" x="950"/>
+    <g transform="translate(175 0)">
+      <use href="#screen"/>
+      <circle cy="-12" r="42" fill="#ede9ff"/>
+      <circle cy="-12" r="33" fill="#6548ed"/>
+      <g transform="translate(0 -12)" fill="none" stroke="white" stroke-width="3.1" stroke-linejoin="round">
+        <path d="M-19 0 Q0-24 19 0 Q0 24-19 0Z"/><circle r="5"/>
+      </g>
+      <g stroke-linecap="round" stroke-width="6">
+        <path d="M-57 48h30M-15 48h30" stroke="#6548ed"/><path d="M27 48h30" stroke="#e3dffb"/>
+      </g>
+    </g>
+    <g transform="translate(485 0)">
+      <use href="#screen"/>
+      <path d="M-111 0H111 M0-65V65" stroke="#c6bbf7" stroke-dasharray="5 6" stroke-width="2"/>
+      <use href="#point" x="-111"/><use href="#point" x="111"/>
+      <use href="#point" y="-65"/><use href="#point" y="65"/>
+      <circle r="25" fill="#f0ecff"/><use href="#dot"/>
+    </g>
+    <g transform="translate(795 0)">
+      <use href="#screen"/>
+      <use href="#point" x="-111" y="-65"/><use href="#point" x="111" y="65"/>
+      <use href="#point" x="82" y="42"/><use href="#point" x="-111" y="65"/>
+      <use href="#point" x="111" y="-65"/><use href="#point" x="-82" y="42"/>
+      <use href="#point" x="66" y="-29"/><use href="#point" y="42"/>
+      <g transform="translate(-66 -29)">
+        <circle r="17" fill="none" stroke="#dad4fc" stroke-width="4"/>
+        <circle r="17" fill="none" stroke="#6548ed" stroke-width="4" stroke-dasharray="71 36" transform="rotate(-90)"/>
+        <circle r="5" fill="#392493"/>
+      </g>
+    </g>
+    <g transform="translate(1105 0)">
+      <use href="#screen"/>
+      <use href="#point" x="-79" y="-48"/><use href="#point" x="-5" y="-13"/><use href="#point" x="79" y="-48"/>
+      <rect x="-114" y="33" width="228" height="39" rx="9" fill="#d9f6f0"/>
+      <g fill="#078a79"><circle cx="95" cy="53" r="7"/><circle cx="-95" cy="53" r="7"/><circle cy="56" r="7"/></g>
+    </g>
+  </g>
+  <g font-family="Helvetica Neue,Helvetica,Arial,sans-serif" text-anchor="middle">
+    <g font-size="25" fill="#1b1932" font-weight="bold" letter-spacing="-.7">
+      <text x="175" y="238">3 practice blinks</text><text x="485" y="238">5 reference dots</text>
+      <text x="795" y="238">9 steady holds</text><text x="1105" y="238">6 accuracy checks</text>
+    </g>
+    <g font-size="20" fill="#585573">
+      <text x="175" y="270">Blink naturally</text><text x="485" y="270">Blink once on purple</text>
+      <text x="795" y="270">Let the ring fill</text><text x="1105" y="270">Three on the bottom row</text>
+    </g>
+  </g>
+</svg>
