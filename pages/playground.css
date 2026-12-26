@@ -1,0 +1,48 @@
+/* The hosted page uses the same full-screen camera and calibration UI as the local app. */
+body{min-height:100svh;display:flex;flex-direction:column}
+header{margin-bottom:24px}
+header .shell{max-width:1140px}
+.tools{color:#505269;font-weight:550}
+.landing{
+  width:min(92%,1024px);margin:auto;display:grid;grid-template-columns:1.08fr 1fr;
+  border:1px solid var(--line);border-radius:24px;background:#fff;
+  box-shadow:0 14px 54px #2422510a;
+}
+.landing .welcome{max-width:none;text-align:left;border:0;box-shadow:none;margin:0;padding:clamp(30px,3.8vw,52px);border-radius:24px}
+.welcome .emblem{display:none}
+.welcome h1{margin-top:0;font-size:clamp(32px,3.4vw,42px);letter-spacing:-1.8px}
+.welcome>p{font-size:16px}
+.instructions{margin:28px 0;gap:20px}
+.instructions p{font-size:14px}
+.instructions svg{margin-top:1px}
+#start-camera{min-height:48px;font-size:15px}
+figure{
+  margin:12px;display:grid;justify-items:center;align-content:center;gap:28px;
+  border-radius:16px;background:radial-gradient(#b6a5ff47 1px,transparent 1px) center/20px 20px,
+    linear-gradient(145deg,#f2eeff,#e1dfff 55%,#d9e8ff);
+}
+.example{display:grid;width:78%;aspect-ratio:1;grid-template-columns:repeat(3,1fr);gap:3%}
+.example span{
+  background:#ffffffeb;border:1px solid white;box-shadow:0 4px 14px #4021a312;
+  display:grid;place-items:center;border-radius:16%;font-size:clamp(19px,2vw,27px);font-weight:550;color:#747091;
+}
+.example span:nth-child(5){position:relative;color:var(--primary)}
+.example span:nth-child(5)::after{
+  content:"";position:absolute;width:67%;aspect-ratio:1;border-radius:50%;border:3px solid var(--primary);
+  background:#7856ff12;box-shadow:0 0 0 8px #674bff16;transform:translate(4%,-4%);
+}
+figcaption{font-size:13px;color:#565184}
+footer{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:0;padding:18px}
+body.no-scroll header,body.no-scroll footer,body.no-scroll figure{display:none}
+body.no-scroll .landing{display:block;border:0;margin:0}
+@media(max-width:860px){
+  .landing{display:block;max-width:530px}
+  figure{display:none}
+  header .shell{height:66px;padding:0}
+  .landing .welcome{padding:clamp(20px,5vw,36px)}
+  .instructions p{font-size:13px}
+  footer{gap:5px 16px}
+}
+@media(max-width:440px){
+  .tools>a:first-child{display:none}
+}

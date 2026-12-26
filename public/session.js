@@ -83,7 +83,7 @@ export async function session(id,signal) {
       if(active!==run) {media.getTracks().forEach(t=>t.stop());return;}
       stream=media;
       video.srcObject=stream;
-      $('#status').textContent='Starting local eye tracking…';
+      $('#status').textContent='Loading the eye tracker… The first visit may take a moment.';
       await video.play();
       if(active!==run)return;
       const instance=await detector();
@@ -112,6 +112,8 @@ export async function session(id,signal) {
       if(active!==run)return;
       intro(e.name==='NotAllowedError'?'Camera permission was denied. Allow access in your browser to try again.':
         e.name==='NotFoundError'?'No webcam was found. Connect a camera to try again.':
+        e.name==='NotReadableError'?'Close other apps using the camera and try again.':
+        location.protocol==='https:'?'Could not load the eye tracker. Check your connection and reload this page.':
         'Could not start tracking. Check your camera and local model files, then try again.');
     }
   }

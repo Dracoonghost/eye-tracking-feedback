@@ -31,7 +31,7 @@ const icons = {
   refresh:'M21 11A9 9 0 1 0 19 18M21 5v6h-6', lock:'M5 10h14v11H5ZM8 10V7a4 4 0 1 1 8 0v3',
 };
 export const icon = (id,size=18) => `<svg width="${size}" height="${size}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="${icons[id]}"/></svg>`;
-export const logo = '<img src="/mark.svg" width="34" height="34" alt="">OpenGaze';
+export const logo = '<img src="./mark.svg" width="34" height="34" alt="">OpenGaze';
 let noticeTime;
 export function toast(message) {
   clearTimeout(noticeTime);

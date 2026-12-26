@@ -149,10 +149,11 @@ export function imagePoint([x,y],rect,width,height) {
 }
 
 export async function detector() {
-  const {FilesetResolver,FaceLandmarker}=await import('/vision/vision_bundle.mjs');
-  const files=await FilesetResolver.forVisionTasks('/vision/wasm');
+  // Use the module location for both localhost and project subpaths on Pages.
+  const {FilesetResolver,FaceLandmarker}=await import('./vision/vision_bundle.mjs');
+  const files=await FilesetResolver.forVisionTasks(new URL('./vision/wasm',import.meta.url).href);
   return FaceLandmarker.createFromOptions(files,{
-    baseOptions:{modelAssetPath:'/face_landmarker.task',delegate:'CPU'},
+    baseOptions:{modelAssetPath:new URL('./face_landmarker.task',import.meta.url).href,delegate:'CPU'},
     runningMode:'VIDEO',numFaces:1,minTrackingConfidence:.55,
   });
 }

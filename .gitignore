@@ -2,6 +2,8 @@
 node_modules/
 .data/
 work/
+dist/
+__pycache__/
 .env*
 *.log
 public/face_landmarker.task

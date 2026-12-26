@@ -1,6 +1,7 @@
 # ![OpenGaze — Webcam eye tracking for visual studies](docs/images/opengaze.svg)
 
 <p align="center">
+  <strong><a href="https://dracoonghost.github.io/eye-tracking-feedback/">Try the live Playground ↗</a></strong> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#run-a-study">Run a study</a> ·
   <a href="#calibration">Calibration</a> ·
@@ -21,7 +22,9 @@ The camera runs locally. Participants can also take a study without a camera. Us
 
 ## Quick start
 
-Use **Node.js 22.13 or newer** with built-in SQLite support. Desktop Chrome is the tested browser.
+**[Open the Playground in your browser](https://dracoonghost.github.io/eye-tracking-feedback/)** to try eye tracking without cloning or installing anything. Use a laptop or desktop with a webcam in Chrome. Choose **Enable camera**, allow access, and follow the [calibration dots](#calibration). Look around the nine numbered cards to see the gaze ring. Choose **Stop camera** or press <kbd>Esc</kbd> to finish.
+
+The hosted Playground loads the tracking model from the same GitHub Pages site after you allow camera access. Camera frames and gaze estimates stay in your tab. To create studies, collect responses, or see the sample report, run the full app locally with **Node.js 22.13 or newer** and built-in SQLite support.
 
 ### Explore the demo without a camera
 
@@ -33,7 +36,7 @@ npm start
 
 Open the [sample report](http://127.0.0.1:4173/#report/demo). Switch on **Show areas**, then choose **Gaze replay** and scrub through one participant’s first five seconds. The demo runs without installing packages or downloading a model.
 
-### Enable webcam tracking
+### Enable webcam tracking locally
 
 Stop the server with <kbd>Ctrl</kbd> + <kbd>C</kbd> if it’s running. From the project directory, run the one-time setup and restart.
 
@@ -45,7 +48,7 @@ npm start
 
 The first command installs [Google MediaPipe Tasks Vision](https://www.npmjs.com/package/@mediapipe/tasks-vision) from npm. The second downloads the [Face Landmarker model](https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task) from Google Storage and [checks its SHA-256 digest](scripts/setup-model.js). Both stay outside Git. After setup, just run `npm start`. Tracking works offline.
 
-Open [Playground](http://127.0.0.1:4173/#playground), choose **Enable camera**, and follow the dots. A ring will follow your estimated gaze across nine numbered cards. Playground keeps no study data.
+Open the [local Playground](http://127.0.0.1:4173/#playground) to try the same calibration and gaze ring.
 
 ## Run a study
 
@@ -119,7 +122,16 @@ OpenGaze is designed for local, supervised testing. It has no account recovery o
 
 ## Development
 
-There is no build step. Use `npm run dev` to restart the server on changes and `npm test` to run the Node tests. The optional `python3 test/browser.py` smoke test requires Python Playwright, Google Chrome, and the webcam setup above. It uses fake video, simulated landmarks, and an in-memory database.
+The local app needs no build step. Use `npm run dev` to restart the server on changes and `npm test` to run the Node tests. The optional `python3 test/browser.py` smoke test requires Python Playwright, Google Chrome, and the webcam setup above. It uses fake video, simulated landmarks, and an in-memory database.
+
+<details>
+<summary><strong>Build the standalone Playground for GitHub Pages</strong></summary>
+
+After the [local webcam setup](#enable-webcam-tracking-locally), run `npm run build:pages`. The [build script](scripts/build-pages.js) copies the Playground entry point, shared browser modules, model, WebAssembly runtime, and licenses into `dist/`. The study server and private database stay out of the build. Run `python3 test/pages.py` to check the static site under a project subpath using Chrome and a fake camera.
+
+The [Publish Playground workflow](.github/workflows/playground.yml) runs manually from `main`. It tests the code, verifies the model checksum, and publishes only `dist/` to GitHub Pages. Ordinary pushes leave the live site unchanged.
+
+</details>
 
 | Start here | What it covers |
 | --- | --- |

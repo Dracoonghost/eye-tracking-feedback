@@ -9,6 +9,7 @@
   },
   "scripts": {
     "setup:model": "node scripts/setup-model.js",
+    "build:pages": "node scripts/build-pages.js",
     "start": "node server.js",
     "dev": "node --watch server.js",
     "test": "node --test"

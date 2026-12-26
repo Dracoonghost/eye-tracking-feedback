@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; media-src 'self' blob:; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
+  <title>Gaze playground · OpenGaze</title>
+  <meta name="description" content="Try webcam eye tracking in your browser. Calibrate with natural blinks and see a ring follow your gaze. Camera frames stay on your device.">
+  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./playground.css">
+</head>
+<body>
+  <header>
+    <div class="row apart shell">
+      <a class="brand" href="./" aria-label="OpenGaze home">OpenGaze</a>
+      <div class="row tools">
+        <a href="https://github.com/Dracoonghost/eye-tracking-feedback#calibration">How it works</a>
+        <a class="button" id="repo" href="https://github.com/Dracoonghost/eye-tracking-feedback">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="landing">
+    <main>
+      <noscript>Enable JavaScript to try the gaze playground.</noscript>
+    </main>
+    <figure>
+      <div class="example" aria-hidden="true">
+        <span>1</span><span>2</span><span>3</span>
+        <span>4</span><span>5</span><span>6</span>
+        <span>7</span><span>8</span><span>9</span>
+      </div>
+      <figcaption>Preview of the gaze ring after calibration</figcaption>
+    </figure>
+  </div>
+  <footer>
+    <a href="./LICENSE.txt">MIT License</a>
+    <a href="./vision/LICENSE.txt">MediaPipe license</a>
+    <a href="./vision/NOTICE.txt">Third-party notices</a>
+  </footer>
+  <script type="module" src="./playground.js"></script>
+</body>
+</html>
